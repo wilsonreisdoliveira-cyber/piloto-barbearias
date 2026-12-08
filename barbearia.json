@@ -1,0 +1,9 @@
+{
+  "nome": "Barbearia Linha Urbana",
+  "cidade": "Campinas, SP",
+  "descricao": "Cortes, barba e acabamento. Uma prévia de como clientes podem conhecer sua barbearia pelo celular.",
+  "servicos": ["Corte", "Barba", "Corte e barba"],
+  "horario": "Terça a sábado, das 10h às 19h",
+  "whatsapp": "",
+  "demonstracao": true
+}
