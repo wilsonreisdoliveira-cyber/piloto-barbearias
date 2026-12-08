@@ -10,11 +10,8 @@ permissions:
 concurrency:
   group: github-pages
 jobs:
-  publicar:
+  gerar:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - name: Gerar demonstração
@@ -24,5 +21,12 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+  publicar:
+    needs: gerar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - uses: actions/deploy-pages@v4
         id: deploy
