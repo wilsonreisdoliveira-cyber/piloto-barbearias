@@ -199,3 +199,22 @@ form.addEventListener('submit', (event) => {{
 output = root / "dist"
 output.mkdir(exist_ok=True)
 (output / "index.html").write_text(page, encoding="utf-8")
+
+if demo:
+    proposals = {
+        "scobar": ("Scobar Barbearia", "Centro · Campinas, SP", "Clássico no corte.", "Urbano no estilo.", "#d8ae7c", "#211917"),
+        "zero19": ("Barbearia Zero19", "Jardim Aurélia · Campinas, SP", "Seu corte.", "Seu horário.", "#b9d6ec", "#15202b"),
+        "black-barba": ("Black Barba", "Jardim Proença · Campinas, SP", "Estilo em cada", "acabamento.", "#dbc391", "#1a1916"),
+    }
+    for slug, (business, neighborhood, first_line, second_line, accent, ink) in proposals.items():
+        preview = page.replace(name, f"Projeto para {business}")
+        preview = preview.replace(f'aria-hidden="true">LU</span>', 'aria-hidden="true">✦</span>')
+        preview = preview.replace(f"Barbearia em {city}", f"Proposta independente · {neighborhood}")
+        preview = preview.replace("Corte preciso.<br>Estilo próprio.", f"{first_line}<br>{second_line}")
+        preview = preview.replace(f"<dd>{city}</dd>", f"<dd>{neighborhood}</dd>")
+        preview = preview.replace(f"<dd>{hours}</dd>", "<dd>A confirmar com o estabelecimento</dd>")
+        preview = preview.replace("Demonstração fictícia · Fotos ilustrativas", "Proposta independente · Fotos e serviços ilustrativos")
+        preview = preview.replace("--ink:#181b15", f"--ink:{ink}").replace("--accent:#d6e49d", f"--accent:{accent}")
+        destination = output / slug
+        destination.mkdir(exist_ok=True)
+        (destination / "index.html").write_text(preview, encoding="utf-8")
